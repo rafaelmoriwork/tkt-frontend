@@ -44,6 +44,7 @@ export function LoginForm() {
           type="email"
           autoComplete="email"
           placeholder="voce@exemplo.com"
+          maxLength={254}
         />
         <PasswordFieldInput
           control={form.control}

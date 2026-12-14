@@ -45,6 +45,7 @@ export function CadastroUsuarioPublicoForm() {
           label="Nome completo"
           autoComplete="name"
           placeholder="Seu nome"
+          maxLength={100}
         />
         <FormField
           control={form.control}
@@ -53,6 +54,7 @@ export function CadastroUsuarioPublicoForm() {
           type="email"
           autoComplete="email"
           placeholder="voce@exemplo.com"
+          maxLength={254}
         />
         <PasswordFieldInput
           control={form.control}
