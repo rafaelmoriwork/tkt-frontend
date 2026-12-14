@@ -4,11 +4,11 @@ import { useRouter } from "next/navigation";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Button } from "@/components/ui/button";
-import { FieldGroup } from "@/components/ui/field";
+import { FieldError, FieldGroup } from "@/components/ui/field";
 import { FormField } from "@/components/form-field/form-field";
 import { PasswordFieldInput } from "@/components/password-field-input/password-field-input";
-import { cadastrarUsuario } from "@/lib/mocks";
-import { cadastroSchema, type UsuarioCadastroPublicoDto } from "./cadastro-schema";
+import { apiBff } from "@/lib/api-bff";
+import { cadastroSchema, type UsuarioCadastroPublicoDto } from "@/app/api/auth/cadastro-usuario/cadastro-usuario-publico-schema";
 
 export function CadastroUsuarioPublicoForm() {
   const router = useRouter();
@@ -22,9 +22,17 @@ export function CadastroUsuarioPublicoForm() {
     },
   });
 
-  async function onSubmit({ confirmarSenha, ...dados }: UsuarioCadastroPublicoDto) {
-    void confirmarSenha;
-    await cadastrarUsuario(dados);
+  async function onSubmit(values: UsuarioCadastroPublicoDto) {
+    const response = await apiBff("/auth/cadastro-usuario", {
+      method: "POST",
+      body: values,
+    });
+    if (!response.ok) {
+      form.setError("root", {
+        message: "Não foi possível criar a conta. Tente novamente.",
+      });
+      return;
+    }
     router.push("/login?cadastro=1");
   }
 
@@ -61,6 +69,8 @@ export function CadastroUsuarioPublicoForm() {
           autoComplete="new-password"
           placeholder="Repita a senha"
         />
+
+        <FieldError errors={[form.formState.errors.root]} />
 
         <Button
           type="submit"

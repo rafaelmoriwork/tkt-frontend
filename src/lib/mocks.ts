@@ -1,12 +1,12 @@
 /**
  * Arquivo único de mocks do TkT.
  * Todo dado/ação "de backend" vive aqui até existir a API real.
- * Não tem `import "server-only"` porque os formulários (Client Components)
- * também chamam estas funções.
+ * Os formulários não chamam estas funções direto: passam pelas rotas em
+ * `src/app/api`.
  */
 
-import type { LoginDto } from "@/app/(public)/(auth)/login/login-schema";
-import type { UsuarioCadastroPublicoDto } from "@/app/(public)/(auth)/cadastro/cadastro-schema";
+import type { LoginDto } from "@/app/api/auth/login/login-schema";
+import type { UsuarioCadastroPublicoDto } from "@/app/api/auth/cadastro-usuario/cadastro-usuario-publico-schema";
 
 export type Usuario = {
   id: string;

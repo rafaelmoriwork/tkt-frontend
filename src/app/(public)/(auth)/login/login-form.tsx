@@ -7,8 +7,8 @@ import { Button } from "@/components/ui/button";
 import { FieldError, FieldGroup } from "@/components/ui/field";
 import { FormField } from "@/components/form-field/form-field";
 import { PasswordFieldInput } from "@/components/password-field-input/password-field-input";
-import { login } from "@/lib/mocks";
-import { loginSchema, type LoginDto } from "./login-schema";
+import { apiBff } from "@/lib/api-bff";
+import { loginSchema, type LoginDto } from "@/app/api/auth/login/login-schema";
 
 export function LoginForm() {
   const router = useRouter();
@@ -17,11 +17,18 @@ export function LoginForm() {
     defaultValues: { email: "", senha: "" },
   });
 
-  //TODO: Implementar
   async function onSubmit(values: LoginDto) {
-    const ok = await login(values);
-    if (!ok) {
-      form.setError("root", { message: "E-mail ou senha incorretos." });
+    const response = await apiBff("/auth/login", {
+      method: "POST",
+      body: values,
+    });
+    if (!response.ok) {
+      form.setError("root", {
+        message:
+          response.status === 401
+            ? "E-mail ou senha incorretos."
+            : "Não foi possível entrar. Tente novamente.",
+      });
       return;
     }
     router.push("/");
