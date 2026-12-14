@@ -8,7 +8,7 @@ import { FieldError, FieldGroup } from "@/components/ui/field";
 import { FormField } from "@/components/form-field/form-field";
 import { PasswordFieldInput } from "@/components/password-field-input/password-field-input";
 import { apiBff } from "@/lib/api-bff";
-import { loginSchema, type LoginDto } from "@/app/api/auth/login/login-schema";
+import { loginSchema, type LoginDto } from "@/app/api/auth/sessao/login-schema";
 
 export function LoginForm() {
   const router = useRouter();
@@ -18,7 +18,7 @@ export function LoginForm() {
   });
 
   async function onSubmit(values: LoginDto) {
-    const response = await apiBff("/auth/login", {
+    const response = await apiBff("/auth/sessao", {
       method: "POST",
       body: values,
     });
