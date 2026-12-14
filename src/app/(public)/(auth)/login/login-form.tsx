@@ -1,0 +1,61 @@
+"use client";
+
+import { useRouter } from "next/navigation";
+import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { Button } from "@/components/ui/button";
+import { FieldError, FieldGroup } from "@/components/ui/field";
+import { FormField } from "@/components/form-field/form-field";
+import { PasswordFieldInput } from "@/components/password-field-input/password-field-input";
+import { login } from "@/lib/mocks";
+import { loginSchema, type LoginDto } from "./login-schema";
+
+export function LoginForm() {
+  const router = useRouter();
+  const form = useForm<LoginDto>({
+    resolver: zodResolver(loginSchema),
+    defaultValues: { email: "", senha: "" },
+  });
+
+  //TODO: Implementar
+  async function onSubmit(values: LoginDto) {
+    const ok = await login(values);
+    if (!ok) {
+      form.setError("root", { message: "E-mail ou senha incorretos." });
+      return;
+    }
+    router.push("/");
+  }
+
+  return (
+    <form noValidate onSubmit={form.handleSubmit(onSubmit)}>
+      <FieldGroup>
+        <FormField
+          control={form.control}
+          name="email"
+          label="E-mail"
+          type="email"
+          autoComplete="email"
+          placeholder="voce@exemplo.com"
+        />
+        <PasswordFieldInput
+          control={form.control}
+          name="senha"
+          label="Senha"
+          autoComplete="current-password"
+          placeholder="Sua senha"
+        />
+
+        <FieldError errors={[form.formState.errors.root]} />
+
+        <Button
+          type="submit"
+          className="h-11 w-full text-[15px] font-semibold"
+          disabled={form.formState.isSubmitting}
+        >
+          {form.formState.isSubmitting ? "Entrando..." : "Entrar"}
+        </Button>
+      </FieldGroup>
+    </form>
+  );
+}

@@ -1,0 +1,75 @@
+"use client";
+
+import { useRouter } from "next/navigation";
+import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { Button } from "@/components/ui/button";
+import { FieldGroup } from "@/components/ui/field";
+import { FormField } from "@/components/form-field/form-field";
+import { PasswordFieldInput } from "@/components/password-field-input/password-field-input";
+import { cadastrarUsuario } from "@/lib/mocks";
+import { cadastroSchema, type UsuarioCadastroPublicoDto } from "./cadastro-schema";
+
+export function CadastroUsuarioPublicoForm() {
+  const router = useRouter();
+  const form = useForm<UsuarioCadastroPublicoDto>({
+    resolver: zodResolver(cadastroSchema),
+    defaultValues: {
+      nome: "",
+      email: "",
+      senha: "",
+      confirmarSenha: "",
+    },
+  });
+
+  async function onSubmit({ confirmarSenha, ...dados }: UsuarioCadastroPublicoDto) {
+    void confirmarSenha;
+    await cadastrarUsuario(dados);
+    router.push("/login?cadastro=1");
+  }
+
+  return (
+    <form noValidate onSubmit={form.handleSubmit(onSubmit)}>
+      <FieldGroup>
+        <FormField
+          control={form.control}
+          name="nome"
+          label="Nome completo"
+          autoComplete="name"
+          placeholder="Seu nome"
+        />
+        <FormField
+          control={form.control}
+          name="email"
+          label="E-mail"
+          type="email"
+          autoComplete="email"
+          placeholder="voce@exemplo.com"
+        />
+        <PasswordFieldInput
+          control={form.control}
+          name="senha"
+          label="Senha"
+          description="Mínimo de 8 caracteres."
+          autoComplete="new-password"
+          placeholder="Crie uma senha"
+        />
+        <PasswordFieldInput
+          control={form.control}
+          name="confirmarSenha"
+          label="Confirmar senha"
+          autoComplete="new-password"
+          placeholder="Repita a senha"
+        />
+
+        <Button
+          type="submit"
+          className="h-11 w-full text-[15px] font-semibold"
+          disabled={form.formState.isSubmitting}
+        >
+          {form.formState.isSubmitting ? "Criando conta..." : "Criar conta"}
+        </Button>
+      </FieldGroup>
+    </form>
+  );
+}
