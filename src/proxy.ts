@@ -1,3 +1,4 @@
+import "server-only";
 import { NextResponse, type NextRequest } from "next/server";
 import { privateRoutes } from "@/app/(private)/routes";
 import { publicRoutes } from "@/app/(public)/routes";
@@ -20,13 +21,15 @@ function corresponde(pathname: string, rota: string) {
 
 /** Item de `privateRoutes` que cobre o pathname. Vence o caminho mais específico. */
 function buscarRota(pathname: string) {
-  return privateRoutes
-    // Junta os itens de todos os grupos em um único array de RouteItem.
-    .flatMap((grupo) => grupo.RouteItems)
-    .filter((item) => corresponde(pathname, item.route))
-    // Mais de um item pode combinar (/clientes e /clientes/cadastrar).
-    // Ordena do caminho mais longo ao mais curto para o [0] ser o mais específico.
-    .sort((a, b) => b.route.length - a.route.length)[0];
+  return (
+    privateRoutes
+      // Junta os itens de todos os grupos em um único array de RouteItem.
+      .flatMap((grupo) => grupo.RouteItems)
+      .filter((item) => corresponde(pathname, item.route))
+      // Mais de um item pode combinar (/clientes e /clientes/cadastrar).
+      // Ordena do caminho mais longo ao mais curto para o [0] ser o mais específico.
+      .sort((a, b) => b.route.length - a.route.length)[0]
+  );
 }
 
 export async function proxy(request: NextRequest) {
