@@ -54,5 +54,5 @@ export async function cadastrarUsuario(
 
 /** Mock: permissões do usuário dono do token. Sem delay: o proxy espera por isto. */
 export async function listarPermissoes(token: string): Promise<Acl> {
-  return { permissions: ["eventos.cadastrar"] };
+  return { permissions: ["eventos.cadastrar", "usuarios.cadastrar"] };
 }
