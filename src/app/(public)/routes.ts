@@ -16,4 +16,8 @@ export const publicRoutes: PublicRouteItem[] = [
   {
     route: "/login",
   },
+  {
+    // Prefixo: cobre /comprar/[id].
+    route: "/comprar" as Route,
+  },
 ];

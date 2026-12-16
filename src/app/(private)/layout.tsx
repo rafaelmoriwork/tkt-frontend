@@ -1,12 +1,11 @@
-import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { Header } from "@/components/private-layout/header";
 import { Sidebar } from "@/components/private-layout/sidebar";
 import { SidebarProvider } from "@/components/private-layout/sidebar-context";
-import { COOKIE_SESSAO } from "@/lib/session";
+import { getTokenSessao } from "@/helpers/session-helper";
 
 export default async function PrivateLayout({ children }: LayoutProps<"/">) {
-  const token = (await cookies()).get(COOKIE_SESSAO)?.value;
+  const token = await getTokenSessao();
   if (!token) {
     redirect("/login");
   }

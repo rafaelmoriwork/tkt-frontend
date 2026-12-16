@@ -1,11 +1,10 @@
-import { cookies } from "next/headers";
 import { Separator } from "@/components/ui/separator";
 import { Breadcrumb } from "./breadcrumb";
 import { LogoutButton } from "./logout-button";
 import { MobileNav } from "./mobile-nav";
 import { SidebarToggle } from "./sidebar-context";
 import { getMenuGroups } from "./sidebar";
-import { COOKIE_SESSAO } from "@/lib/session";
+import { getTokenSessao } from "@/helpers/session-helper";
 
 /** E-mail do usuário (claim `sub`) lido do payload do JWT, sem validar assinatura. */
 function emailDoToken(token: string) {
@@ -21,14 +20,17 @@ function emailDoToken(token: string) {
 
 export async function Header() {
   const groups = await getMenuGroups();
-  const token = (await cookies()).get(COOKIE_SESSAO)?.value;
+  const token = await getTokenSessao();
   const email = token ? emailDoToken(token) : undefined;
 
   return (
     <header className="flex h-14 shrink-0 items-center gap-2 border-b border-border px-2 sm:pr-3">
       <MobileNav groups={groups} />
       <SidebarToggle />
-      <Separator orientation="vertical" className="mr-2 data-vertical:h-4 data-vertical:self-center" />
+      <Separator
+        orientation="vertical"
+        className="mr-2 data-vertical:h-4 data-vertical:self-center"
+      />
 
       <Breadcrumb groups={groups} />
 

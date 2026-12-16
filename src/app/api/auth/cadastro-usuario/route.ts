@@ -1,5 +1,5 @@
 import { cadastroSchema } from "./cadastro-usuario-publico-schema";
-import { cadastrarUsuario } from "@/lib/mocks";
+import { cadastrarUsuario } from "@/mocks/auth";
 
 export async function POST(request: Request) {
   const body = await request.json().catch(() => null);

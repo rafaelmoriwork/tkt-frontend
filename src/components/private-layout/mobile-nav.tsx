@@ -12,7 +12,9 @@ import { SidebarNav } from "./sidebar-nav";
 /** Abaixo de md a sidebar some e o menu abre numa gaveta pela esquerda. */
 export function MobileNav({ groups }: { groups: PrivateRouteMain[] }) {
   const [aberto, setAberto] = useState(false);
-  const fechar = () => setAberto(false);
+  function fechar() {
+    setAberto(false);
+  }
 
   return (
     <Drawer.Root open={aberto} onOpenChange={setAberto} swipeDirection="left">
@@ -35,7 +37,12 @@ export function MobileNav({ groups }: { groups: PrivateRouteMain[] }) {
           <Drawer.Popup className="flex h-full w-72 max-w-[85vw] translate-x-(--drawer-swipe-movement-x) flex-col gap-2 border-r border-sidebar-border bg-sidebar p-2 text-sidebar-foreground shadow-xl transition-transform duration-200 ease-out outline-none data-ending-style:-translate-x-full data-starting-style:-translate-x-full motion-reduce:transition-none">
             <div className="relative flex h-14 shrink-0 items-center justify-center">
               <Drawer.Title className="sr-only">Menu</Drawer.Title>
-              <Link href="/" aria-label="TkT — início" onClick={fechar} className="rounded-md">
+              <Link
+                href="/"
+                aria-label="TkT — início"
+                onClick={fechar}
+                className="rounded-md"
+              >
                 <Logo className="h-9" />
               </Link>
               <Drawer.Close

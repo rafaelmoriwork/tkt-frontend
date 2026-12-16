@@ -4,7 +4,7 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { LogOut } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { apiBff } from "@/lib/api-bff";
+import { bffClientRequest } from "@/configs/api-bff-client";
 
 export function LogoutButton() {
   const router = useRouter();
@@ -12,7 +12,7 @@ export function LogoutButton() {
 
   async function sair() {
     setSaindo(true);
-    await apiBff("/auth/sessao", { method: "DELETE" });
+    await bffClientRequest("/auth/sessao", { method: "DELETE" });
     router.replace("/login");
     router.refresh();
   }

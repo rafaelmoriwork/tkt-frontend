@@ -1,6 +1,5 @@
-import { cookies } from "next/headers";
-import { listarPermissoes } from "@/lib/mocks";
-import { COOKIE_SESSAO } from "@/lib/session";
+import { listarPermissoes } from "@/mocks/auth";
+import { getTokenSessao } from "@/helpers/session-helper";
 
 /** Resposta de GET /api/acl. */
 export type Acl = {
@@ -9,7 +8,7 @@ export type Acl = {
 
 /** Permissões do usuário logado. */
 export async function GET() {
-  const token = (await cookies()).get(COOKIE_SESSAO)?.value;
+  const token = await getTokenSessao();
   if (!token) {
     return Response.json({ message: "Não autenticado." }, { status: 401 });
   }

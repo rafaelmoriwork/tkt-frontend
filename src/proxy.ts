@@ -2,8 +2,8 @@ import "server-only";
 import { NextResponse, type NextRequest } from "next/server";
 import { privateRoutes } from "@/app/(private)/routes";
 import { publicRoutes } from "@/app/(public)/routes";
-import { listarPermissoes } from "@/lib/mocks";
-import { COOKIE_SESSAO } from "@/lib/session";
+import { listarPermissoes } from "@/mocks/auth";
+import { getTokenSessaoDaRequisicao } from "@/helpers/session-helper";
 
 /**
  * Proxy (antigo middleware): checagem otimista de rota e permissão.
@@ -45,7 +45,7 @@ export async function proxy(request: NextRequest) {
   }
 
   // Rota privada exige login.
-  const token = request.cookies.get(COOKIE_SESSAO)?.value;
+  const token = getTokenSessaoDaRequisicao(request);
   if (!token) {
     return NextResponse.redirect(new URL(ROTA_LOGIN, request.url));
   }

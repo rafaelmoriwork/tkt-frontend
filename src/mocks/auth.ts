@@ -1,6 +1,5 @@
 /**
- * Arquivo único de mocks do TkT.
- * Todo dado/ação "de backend" vive aqui até existir a API real.
+ * Mock de autenticação: login, cadastro e permissões.
  * Os formulários não chamam estas funções direto: passam pelas rotas em
  * `src/app/api`.
  */
@@ -15,7 +14,9 @@ export type Usuario = {
   email: string;
 };
 
-const delay = (ms = 4000) => new Promise((resolve) => setTimeout(resolve, ms));
+function delay(ms = 4000) {
+  return new Promise((resolve) => setTimeout(resolve, ms));
+}
 
 export type Sessao = {
   token: string;
@@ -23,8 +24,9 @@ export type Sessao = {
   expiresIn: number;
 };
 
-const base64url = (valor: object) =>
-  Buffer.from(JSON.stringify(valor)).toString("base64url");
+function base64url(valor: object) {
+  return Buffer.from(JSON.stringify(valor)).toString("base64url");
+}
 
 /** Mock: aceita qualquer credencial e devolve um JWT sem assinatura válida. */
 export async function login(dto: LoginDto): Promise<Sessao | null> {
@@ -55,4 +57,33 @@ export async function cadastrarUsuario(
 /** Mock: permissões do usuário dono do token. Sem delay: o proxy espera por isto. */
 export async function listarPermissoes(token: string): Promise<Acl> {
   return { permissions: ["eventos.cadastrar", "usuarios.cadastrar"] };
+}
+
+/**
+ * Mock: usuário dono do token. O e-mail vem do `sub` do JWT; o nome é a parte
+ * antes do @. Sem delay: o header da loja espera por isto.
+ */
+export async function buscarUsuarioDaSessao(
+  token: string,
+): Promise<Usuario | null> {
+  try {
+    const payload = JSON.parse(
+      Buffer.from(token.split(".")[1] ?? "", "base64url").toString(),
+    );
+    if (typeof payload.sub !== "string") {
+      return null;
+    }
+    const email: string = payload.sub;
+    const nome = email
+      .split("@")[0]
+      .replace(/[._-]+/g, " ")
+      .trim();
+    return {
+      id: email,
+      nome: nome.charAt(0).toUpperCase() + nome.slice(1),
+      email,
+    };
+  } catch {
+    return null;
+  }
 }

@@ -42,7 +42,10 @@ export default async function LoginPage({ searchParams }: PageProps<"/login">) {
 
       <p className="text-center text-sm text-muted-foreground">
         Ainda não tem conta?{" "}
-        <Link href="/cadastro" className="font-semibold text-primary hover:underline">
+        <Link
+          href="/cadastro"
+          className="font-semibold text-primary hover:underline"
+        >
           Criar conta
         </Link>
       </p>

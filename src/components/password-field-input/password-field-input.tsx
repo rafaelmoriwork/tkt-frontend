@@ -15,7 +15,7 @@ import {
   FieldLabel,
 } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
-import { cn } from "@/lib/utils";
+import { cn } from "@/configs/utils";
 
 type PasswordFieldInputProps<
   TFieldValues extends FieldValues,
@@ -73,10 +73,7 @@ export function PasswordFieldInput<
           <Field data-invalid={fieldState.invalid}>
             <FieldLabel htmlFor={name}>{label}</FieldLabel>
             <div className="relative">
-              <Input
-                {...inputProps}
-                type={visivel ? "text" : "password"}
-              />
+              <Input {...inputProps} type={visivel ? "text" : "password"} />
               <button
                 type="button"
                 onClick={() => setVisivel((v) => !v)}

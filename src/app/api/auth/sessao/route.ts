@@ -1,6 +1,6 @@
 import { loginSchema } from "./login-schema";
-import { login } from "@/lib/mocks";
-import { criarSessao, encerrarSessao } from "@/lib/session";
+import { login } from "@/mocks/auth";
+import { criarSessao, encerrarSessao } from "@/helpers/session-helper";
 
 /** Login: cria a sessão. */
 export async function POST(request: Request) {

@@ -1,4 +1,4 @@
-import { cn } from "@/lib/utils";
+import { cn } from "@/configs/utils";
 
 /**
  * Logo TkT — versão "Ligado": uma barra única com recortes de ingresso nas

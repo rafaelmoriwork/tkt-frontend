@@ -13,7 +13,9 @@ const SidebarContext = createContext<SidebarState | null>(null);
 
 export function useSidebar() {
   const ctx = use(SidebarContext);
-  if (!ctx) throw new Error("useSidebar precisa de <SidebarProvider>.");
+  if (!ctx) {
+    throw new Error("useSidebar precisa de <SidebarProvider>.");
+  }
   return ctx;
 }
 
@@ -25,7 +27,9 @@ export function SidebarProvider({ children }: { children: ReactNode }) {
     setCollapsed((atual) => !atual);
   }
 
-  return <SidebarContext value={{ collapsed, toggle }}>{children}</SidebarContext>;
+  return (
+    <SidebarContext value={{ collapsed, toggle }}>{children}</SidebarContext>
+  );
 }
 
 /** Botão do header que recolhe/expande a sidebar (só no desktop). */

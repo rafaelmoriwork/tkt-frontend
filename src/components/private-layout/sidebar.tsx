@@ -1,8 +1,7 @@
 import { cache } from "react";
-import { cookies } from "next/headers";
 import { privateRoutes, type PrivateRouteMain } from "@/app/(private)/routes";
-import { listarPermissoes } from "@/lib/mocks";
-import { COOKIE_SESSAO } from "@/lib/session";
+import { listarPermissoes } from "@/mocks/auth";
+import { getTokenSessao } from "@/helpers/session-helper";
 import { SidebarDesktop } from "./sidebar-desktop";
 
 /**
@@ -10,8 +9,10 @@ import { SidebarDesktop } from "./sidebar-desktop";
  * `cache` deduplica a busca de permissões entre Sidebar e Header na mesma requisição.
  */
 export const getMenuGroups = cache(async (): Promise<PrivateRouteMain[]> => {
-  const token = (await cookies()).get(COOKIE_SESSAO)?.value;
-  if (!token) return [];
+  const token = await getTokenSessao();
+  if (!token) {
+    return [];
+  }
 
   const { permissions } = await listarPermissoes(token);
   return privateRoutes

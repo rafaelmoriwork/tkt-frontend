@@ -7,8 +7,11 @@ import { Button } from "@/components/ui/button";
 import { FieldError, FieldGroup } from "@/components/ui/field";
 import { FormField } from "@/components/form-field/form-field";
 import { PasswordFieldInput } from "@/components/password-field-input/password-field-input";
-import { apiBff } from "@/lib/api-bff";
-import { cadastroSchema, type UsuarioCadastroPublicoDto } from "@/app/api/auth/cadastro-usuario/cadastro-usuario-publico-schema";
+import { bffClientRequest } from "@/configs/api-bff-client";
+import {
+  cadastroSchema,
+  type UsuarioCadastroPublicoDto,
+} from "@/app/api/auth/cadastro-usuario/cadastro-usuario-publico-schema";
 
 export function CadastroUsuarioPublicoForm() {
   const router = useRouter();
@@ -23,7 +26,7 @@ export function CadastroUsuarioPublicoForm() {
   });
 
   async function onSubmit(values: UsuarioCadastroPublicoDto) {
-    const response = await apiBff("/auth/cadastro-usuario", {
+    const response = await bffClientRequest("/auth/cadastro-usuario", {
       method: "POST",
       body: values,
     });
