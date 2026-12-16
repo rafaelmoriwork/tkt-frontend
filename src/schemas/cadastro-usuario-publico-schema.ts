@@ -21,4 +21,4 @@ export const cadastroSchema = z
     path: ["confirmarSenha"],
   });
 
-export type UsuarioCadastroPublicoDto = z.infer<typeof cadastroSchema>;
+export type UsuarioCadastroPublicoFormData = z.infer<typeof cadastroSchema>;

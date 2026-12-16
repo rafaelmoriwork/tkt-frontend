@@ -1,6 +1,6 @@
 import "server-only";
 import type { ResultadoCadastro } from "@/types/usuario";
-import { cadastroSchema } from "@/dtos/cadastro-usuario-publico-schema";
+import { cadastroSchema } from "@/schemas/cadastro-usuario-publico-schema";
 import { cadastrarUsuarioMock } from "@/mocks/usuarios";
 
 /** Valida os dados e cadastra o usuário. */

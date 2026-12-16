@@ -7,7 +7,11 @@ import { Minus, Plus } from "lucide-react";
 import { FieldError } from "@/components/ui/field";
 import { formatarPreco } from "@/helpers/currency-helper";
 import { cn } from "cn";
-import { compraSchema, MAXIMO, type CompraDto } from "@/dtos/compra-schema";
+import {
+  compraSchema,
+  MAXIMO,
+  type CompraFormData,
+} from "@/schemas/compra-schema";
 
 export function Compra({
   precoCentavos,
@@ -16,7 +20,7 @@ export function Compra({
   precoCentavos: number;
   children: ReactNode;
 }) {
-  const form = useForm<CompraDto>({
+  const form = useForm<CompraFormData>({
     resolver: zodResolver(compraSchema),
     defaultValues: { quantidade: 0 },
   });

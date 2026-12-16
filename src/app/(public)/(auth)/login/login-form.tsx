@@ -8,16 +8,16 @@ import { FieldError, FieldGroup } from "@/components/ui/field";
 import { FormField } from "@/components/form-field/form-field";
 import { PasswordFieldInput } from "@/components/password-field-input/password-field-input";
 import { appFetch } from "@/clients/app-client";
-import { loginSchema, type LoginDto } from "@/dtos/login-schema";
+import { loginSchema, type LoginFormData } from "@/schemas/login-schema";
 
 export function LoginForm() {
   const router = useRouter();
-  const form = useForm<LoginDto>({
+  const form = useForm<LoginFormData>({
     resolver: zodResolver(loginSchema),
     defaultValues: { email: "", senha: "" },
   });
 
-  async function onSubmit(values: LoginDto) {
+  async function onSubmit(values: LoginFormData) {
     const response = await appFetch("/auth/sessao", {
       method: "POST",
       body: values,

@@ -1,6 +1,6 @@
 import "server-only";
 import type { ResultadoLogin } from "@/types/auth";
-import { loginSchema } from "@/dtos/login-schema";
+import { loginSchema } from "@/schemas/login-schema";
 import type { Usuario } from "@/types/usuario";
 import { buscarUsuarioDaSessaoMock, loginMock } from "@/mocks/auth";
 import { cookies } from "next/headers";

@@ -10,4 +10,4 @@ export const loginSchema = z.object({
     .max(72, "A senha pode ter no máximo 72 caracteres."),
 });
 
-export type LoginDto = z.infer<typeof loginSchema>;
+export type LoginFormData = z.infer<typeof loginSchema>;

@@ -10,12 +10,12 @@ import { PasswordFieldInput } from "@/components/password-field-input/password-f
 import { appFetch } from "@/clients/app-client";
 import {
   cadastroSchema,
-  type UsuarioCadastroPublicoDto,
-} from "@/dtos/cadastro-usuario-publico-schema";
+  type UsuarioCadastroPublicoFormData,
+} from "@/schemas/cadastro-usuario-publico-schema";
 
 export function CadastroUsuarioPublicoForm() {
   const router = useRouter();
-  const form = useForm<UsuarioCadastroPublicoDto>({
+  const form = useForm<UsuarioCadastroPublicoFormData>({
     resolver: zodResolver(cadastroSchema),
     defaultValues: {
       nome: "",
@@ -25,7 +25,7 @@ export function CadastroUsuarioPublicoForm() {
     },
   });
 
-  async function onSubmit(values: UsuarioCadastroPublicoDto) {
+  async function onSubmit(values: UsuarioCadastroPublicoFormData) {
     const response = await appFetch("/auth/cadastro-usuario", {
       method: "POST",
       body: values,

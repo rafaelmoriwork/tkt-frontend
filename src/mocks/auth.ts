@@ -7,7 +7,7 @@
 import type { Acl } from "@/types/acl";
 import type { Sessao } from "@/types/auth";
 import type { Usuario } from "@/types/usuario";
-import type { LoginDto } from "@/dtos/login-schema";
+import type { LoginFormData } from "@/schemas/login-schema";
 
 function delay(ms = 4000) {
   return new Promise((resolve) => setTimeout(resolve, ms));
@@ -18,7 +18,7 @@ function base64url(valor: object) {
 }
 
 /** Mock: aceita qualquer credencial e devolve um JWT sem assinatura válida. */
-export async function loginMock(dto: LoginDto): Promise<Sessao | null> {
+export async function loginMock(dto: LoginFormData): Promise<Sessao | null> {
   await delay();
 
   const expiresIn = 60 * 60;

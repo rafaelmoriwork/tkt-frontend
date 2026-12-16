@@ -9,4 +9,4 @@ export const compraSchema = z.object({
     .max(MAXIMO, `O máximo é de ${MAXIMO} ingressos por pedido.`),
 });
 
-export type CompraDto = z.infer<typeof compraSchema>;
+export type CompraFormData = z.infer<typeof compraSchema>;
