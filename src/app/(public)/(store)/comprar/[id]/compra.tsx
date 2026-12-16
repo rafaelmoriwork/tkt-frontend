@@ -6,7 +6,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { Minus, Plus } from "lucide-react";
 import { FieldError } from "@/components/ui/field";
 import { formatarPreco } from "@/helpers/currency-helper";
-import { cn } from "@/configs/utils";
+import { cn } from "cn";
 import { compraSchema, MAXIMO, type CompraDto } from "./compra-schema";
 
 export function Compra({

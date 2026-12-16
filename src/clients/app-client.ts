@@ -2,7 +2,7 @@ type ApiOptions = Omit<RequestInit, "body"> & {
   body?: unknown;
 };
 
-export function bffClientRequest(
+export function appFetch(
   path: `/${string}`,
   { body, headers, ...options }: ApiOptions = {},
 ): Promise<Response> {

@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/button";
 import { FieldError, FieldGroup } from "@/components/ui/field";
 import { FormField } from "@/components/form-field/form-field";
 import { PasswordFieldInput } from "@/components/password-field-input/password-field-input";
-import { bffClientRequest } from "@/configs/api-bff-client";
+import { appFetch } from "@/clients/app-client";
 import {
   cadastroSchema,
   type UsuarioCadastroPublicoDto,
@@ -26,7 +26,7 @@ export function CadastroUsuarioPublicoForm() {
   });
 
   async function onSubmit(values: UsuarioCadastroPublicoDto) {
-    const response = await bffClientRequest("/auth/cadastro-usuario", {
+    const response = await appFetch("/auth/cadastro-usuario", {
       method: "POST",
       body: values,
     });

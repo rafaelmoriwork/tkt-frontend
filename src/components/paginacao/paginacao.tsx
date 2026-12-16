@@ -1,7 +1,7 @@
 import type { ComponentProps } from "react";
 import Link from "next/link";
 import { ChevronLeft, ChevronRight } from "lucide-react";
-import { cn } from "@/configs/utils";
+import { cn } from "cn";
 
 type PaginacaoProps = {
   pagina: number;

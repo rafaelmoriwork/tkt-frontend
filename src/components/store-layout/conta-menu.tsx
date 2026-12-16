@@ -6,7 +6,7 @@ import type { Route } from "next";
 import { useRouter } from "next/navigation";
 import { Menu } from "@base-ui/react/menu";
 import { ChevronDown, LayoutDashboard, LogOut } from "lucide-react";
-import { bffClientRequest } from "@/configs/api-bff-client";
+import { appFetch } from "@/clients/app-client";
 import type { Usuario } from "@/mocks/auth";
 
 const item =
@@ -31,7 +31,7 @@ export function ContaMenu({
 
   async function sair() {
     setSaindo(true);
-    await bffClientRequest("/auth/sessao", { method: "DELETE" });
+    await appFetch("/auth/sessao", { method: "DELETE" });
     // Continua na loja; o header volta para "Entrar".
     router.refresh();
     setSaindo(false);

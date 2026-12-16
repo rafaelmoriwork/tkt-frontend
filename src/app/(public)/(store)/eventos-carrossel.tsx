@@ -11,7 +11,7 @@ import {
   MapPin,
   Star,
 } from "lucide-react";
-import { cn } from "@/configs/utils";
+import { cn } from "cn";
 
 export type Slide = {
   id: string;

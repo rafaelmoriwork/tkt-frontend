@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { IBM_Plex_Mono, Lora, Plus_Jakarta_Sans } from "next/font/google";
-import { cn } from "@/configs/utils";
+import { cn } from "cn";
 import "./globals.css";
 
 const plusJakartaSans = Plus_Jakarta_Sans({

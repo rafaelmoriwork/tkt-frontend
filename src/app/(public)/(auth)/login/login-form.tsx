@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/button";
 import { FieldError, FieldGroup } from "@/components/ui/field";
 import { FormField } from "@/components/form-field/form-field";
 import { PasswordFieldInput } from "@/components/password-field-input/password-field-input";
-import { bffClientRequest } from "@/configs/api-bff-client";
+import { appFetch } from "@/clients/app-client";
 import { loginSchema, type LoginDto } from "@/app/api/auth/sessao/login-schema";
 
 export function LoginForm() {
@@ -18,7 +18,7 @@ export function LoginForm() {
   });
 
   async function onSubmit(values: LoginDto) {
-    const response = await bffClientRequest("/auth/sessao", {
+    const response = await appFetch("/auth/sessao", {
       method: "POST",
       body: values,
     });

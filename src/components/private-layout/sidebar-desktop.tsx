@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { Logo } from "@/components/logo/logo";
-import { cn } from "@/configs/utils";
+import { cn } from "cn";
 import { useSidebar } from "./sidebar-context";
 import type { PrivateRouteMain } from "@/app/(private)/routes";
 import { SidebarNav } from "./sidebar-nav";

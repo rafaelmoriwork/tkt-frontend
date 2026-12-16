@@ -6,7 +6,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Collapsible } from "@base-ui/react/collapsible";
 import { ChevronRight } from "lucide-react";
-import { cn } from "@/configs/utils";
+import { cn } from "cn";
 
 export function rotaAtiva(pathname: string, rota: string) {
   return pathname === rota || pathname.startsWith(`${rota}/`);

@@ -15,7 +15,7 @@ import {
   FieldLabel,
 } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
-import { cn } from "@/configs/utils";
+import { cn } from "cn";
 
 type PasswordFieldInputProps<
   TFieldValues extends FieldValues,
