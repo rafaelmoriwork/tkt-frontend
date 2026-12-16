@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState, type WheelEvent } from "react";
-import Image, { type StaticImageData } from "next/image";
+import Image from "next/image";
 import Link from "next/link";
 import {
   ArrowRight,
@@ -12,16 +12,7 @@ import {
   Star,
 } from "lucide-react";
 import { cn } from "cn";
-
-export type Slide = {
-  id: string;
-  nome: string;
-  genero: string;
-  data: string;
-  local: string;
-  preco: string;
-  imagem: StaticImageData;
-};
+import type { Slide } from "@/types/evento";
 
 function irParaProximos() {
   document

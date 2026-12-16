@@ -1,35 +1,24 @@
 /**
- * Mock de autenticação: login, cadastro e permissões.
- * Os formulários não chamam estas funções direto: passam pelas rotas em
- * `src/app/api`.
+ * Mock de autenticação: login, sessão e permissões.
+ *
+ * Só os services em `src/services` chamam estas funções.
  */
 
-import type { Acl } from "@/app/api/acl/route";
-import type { LoginDto } from "@/app/api/auth/sessao/login-schema";
-import type { UsuarioCadastroPublicoDto } from "@/app/api/auth/cadastro-usuario/cadastro-usuario-publico-schema";
-
-export type Usuario = {
-  id: string;
-  nome: string;
-  email: string;
-};
+import type { Acl } from "@/types/acl";
+import type { Sessao } from "@/types/auth";
+import type { Usuario } from "@/types/usuario";
+import type { LoginDto } from "@/dtos/login-schema";
 
 function delay(ms = 4000) {
   return new Promise((resolve) => setTimeout(resolve, ms));
 }
-
-export type Sessao = {
-  token: string;
-  /** Validade do token, em segundos. */
-  expiresIn: number;
-};
 
 function base64url(valor: object) {
   return Buffer.from(JSON.stringify(valor)).toString("base64url");
 }
 
 /** Mock: aceita qualquer credencial e devolve um JWT sem assinatura válida. */
-export async function login(dto: LoginDto): Promise<Sessao | null> {
+export async function loginMock(dto: LoginDto): Promise<Sessao | null> {
   await delay();
 
   const expiresIn = 60 * 60;
@@ -42,20 +31,8 @@ export async function login(dto: LoginDto): Promise<Sessao | null> {
   return { token: `${header}.${payload}.assinatura-mock`, expiresIn };
 }
 
-/** Mock: cadastro inicial. Todo cadastro novo é "cliente". */
-export async function cadastrarUsuario(
-  dto: Omit<UsuarioCadastroPublicoDto, "confirmarSenha">,
-): Promise<Usuario> {
-  await delay();
-  return {
-    id: crypto.randomUUID(),
-    nome: dto.nome,
-    email: dto.email,
-  };
-}
-
 /** Mock: permissões do usuário dono do token. Sem delay: o proxy espera por isto. */
-export async function listarPermissoes(token: string): Promise<Acl> {
+export async function listarPermissoesMock(token: string): Promise<Acl> {
   return { permissions: ["eventos.cadastrar", "usuarios.cadastrar"] };
 }
 
@@ -63,7 +40,7 @@ export async function listarPermissoes(token: string): Promise<Acl> {
  * Mock: usuário dono do token. O e-mail vem do `sub` do JWT; o nome é a parte
  * antes do @. Sem delay: o header da loja espera por isto.
  */
-export async function buscarUsuarioDaSessao(
+export async function buscarUsuarioDaSessaoMock(
   token: string,
 ): Promise<Usuario | null> {
   try {

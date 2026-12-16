@@ -7,7 +7,7 @@ import { useRouter } from "next/navigation";
 import { Menu } from "@base-ui/react/menu";
 import { ChevronDown, LayoutDashboard, LogOut } from "lucide-react";
 import { appFetch } from "@/clients/app-client";
-import type { Usuario } from "@/mocks/auth";
+import type { Usuario } from "@/types/usuario";
 
 const item =
   "flex h-11 cursor-pointer items-center gap-2.5 rounded-[10px] px-3 text-sm font-semibold text-foreground outline-none select-none data-disabled:opacity-50 data-highlighted:bg-[#2c2d36] [&_svg]:size-4";

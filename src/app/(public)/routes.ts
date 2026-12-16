@@ -1,10 +1,7 @@
 import "server-only";
 
 import type { Route } from "next";
-
-type PublicRouteItem = {
-  route: Route;
-};
+import type { PublicRouteItem } from "@/types/acl";
 
 export const publicRoutes: PublicRouteItem[] = [
   {

@@ -1,30 +1,26 @@
-import { loginSchema } from "./login-schema";
-import { login } from "@/mocks/auth";
-import { criarSessao, encerrarSessao } from "@/helpers/session-helper";
+import { login, logout } from "@/services/auth-service";
+
+const ERROS = {
+  "dados-invalidos": { message: "Dados inválidos.", status: 400 },
+  "credenciais-invalidas": {
+    message: "E-mail ou senha incorretos.",
+    status: 401,
+  },
+};
 
 /** Login: cria a sessão. */
 export async function POST(request: Request) {
-  const body = await request.json().catch(() => null);
-  const dados = loginSchema.safeParse(body);
-  if (!dados.success) {
-    return Response.json({ message: "Dados inválidos." }, { status: 400 });
+  const resultado = await login(await request.json().catch(() => null));
+  if (!resultado.ok) {
+    const { message, status } = ERROS[resultado.erro];
+    return Response.json({ message }, { status });
   }
-
-  const sessao = await login(dados.data);
-  if (!sessao) {
-    return Response.json(
-      { message: "E-mail ou senha incorretos." },
-      { status: 401 },
-    );
-  }
-
-  await criarSessao(sessao.token, sessao.expiresIn);
 
   return new Response(null, { status: 204 });
 }
 
 /** Logout: encerra a sessão. */
 export async function DELETE() {
-  await encerrarSessao();
+  await logout();
   return new Response(null, { status: 204 });
 }

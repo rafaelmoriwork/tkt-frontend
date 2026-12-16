@@ -3,7 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, CalendarDays, MapPin } from "lucide-react";
-import { buscarEvento } from "@/mocks/eventos";
+import { buscarEvento } from "@/services/eventos-service";
 import { format } from "@/configs/date-fns";
 import { Compra } from "./compra";
 

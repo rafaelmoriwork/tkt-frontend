@@ -4,7 +4,7 @@ import Link from "next/link";
 import { Logo } from "@/components/logo/logo";
 import { cn } from "cn";
 import { useSidebar } from "./sidebar-context";
-import type { PrivateRouteMain } from "@/app/(private)/routes";
+import type { PrivateRouteMain } from "@/types/acl";
 import { SidebarNav } from "./sidebar-nav";
 
 /** Sidebar do desktop: aberta (w-64) ou recolhida só com ícones (w-16). */

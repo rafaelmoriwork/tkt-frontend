@@ -6,7 +6,7 @@ import { Drawer } from "@base-ui/react/drawer";
 import { PanelLeft, X } from "lucide-react";
 import { Logo } from "@/components/logo/logo";
 import { Button } from "@/components/ui/button";
-import type { PrivateRouteMain } from "@/app/(private)/routes";
+import type { PrivateRouteMain } from "@/types/acl";
 import { SidebarNav } from "./sidebar-nav";
 
 /** Abaixo de md a sidebar some e o menu abre numa gaveta pela esquerda. */

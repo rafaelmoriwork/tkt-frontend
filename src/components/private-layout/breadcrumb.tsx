@@ -2,7 +2,7 @@
 
 import { usePathname } from "next/navigation";
 import { ChevronRight } from "lucide-react";
-import type { PrivateRouteMain } from "@/app/(private)/routes";
+import type { PrivateRouteMain } from "@/types/acl";
 import { rotaAtiva } from "./sidebar-nav";
 
 /** Grupo › página atual, tirado do mesmo menu da sidebar. */

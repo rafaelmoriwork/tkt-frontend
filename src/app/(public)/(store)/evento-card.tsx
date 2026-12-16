@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import type { Evento } from "@/mocks/eventos";
+import type { Evento } from "@/types/evento";
 import { format } from "@/configs/date-fns";
 import { formatarPreco } from "@/helpers/currency-helper";
 

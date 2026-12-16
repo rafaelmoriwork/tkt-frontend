@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import type { PrivateRouteMain } from "@/app/(private)/routes";
+import type { PrivateRouteMain } from "@/types/acl";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Collapsible } from "@base-ui/react/collapsible";

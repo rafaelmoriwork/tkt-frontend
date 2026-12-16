@@ -1,7 +1,7 @@
 import { cache } from "react";
-import { privateRoutes, type PrivateRouteMain } from "@/app/(private)/routes";
-import { listarPermissoes } from "@/mocks/auth";
-import { getTokenSessao } from "@/helpers/session-helper";
+import { privateRoutes } from "@/app/(private)/routes";
+import type { PrivateRouteMain } from "@/types/acl";
+import { buscarAclDaSessao } from "@/services/acl-service";
 import { SidebarDesktop } from "./sidebar-desktop";
 
 /**
@@ -9,17 +9,15 @@ import { SidebarDesktop } from "./sidebar-desktop";
  * `cache` deduplica a busca de permissões entre Sidebar e Header na mesma requisição.
  */
 export const getMenuGroups = cache(async (): Promise<PrivateRouteMain[]> => {
-  const token = await getTokenSessao();
-  if (!token) {
+  const acl = await buscarAclDaSessao();
+  if (!acl) {
     return [];
   }
-
-  const { permissions } = await listarPermissoes(token);
   return privateRoutes
     .map((grupo) => ({
       ...grupo,
       RouteItems: grupo.RouteItems.filter((item) =>
-        permissions.includes(item.permission),
+        acl.permissions.includes(item.permission),
       ),
     }))
     .filter((grupo) => grupo.RouteItems.length > 0);

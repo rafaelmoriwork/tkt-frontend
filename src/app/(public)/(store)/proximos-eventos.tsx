@@ -1,5 +1,5 @@
 import { Paginacao } from "@/components/paginacao/paginacao";
-import type { Evento } from "@/mocks/eventos";
+import type { Evento } from "@/types/evento";
 import { EventoCard } from "./evento-card";
 import { FundoNeon } from "./fundo-neon";
 

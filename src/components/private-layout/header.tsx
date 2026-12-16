@@ -4,24 +4,11 @@ import { LogoutButton } from "./logout-button";
 import { MobileNav } from "./mobile-nav";
 import { SidebarToggle } from "./sidebar-context";
 import { getMenuGroups } from "./sidebar";
-import { getTokenSessao } from "@/helpers/session-helper";
-
-/** E-mail do usuário (claim `sub`) lido do payload do JWT, sem validar assinatura. */
-function emailDoToken(token: string) {
-  try {
-    const payload = JSON.parse(
-      Buffer.from(token.split(".")[1] ?? "", "base64url").toString(),
-    );
-    return typeof payload.sub === "string" ? payload.sub : undefined;
-  } catch {
-    return undefined;
-  }
-}
+import { buscarUsuarioDaSessao } from "@/services/auth-service";
 
 export async function Header() {
   const groups = await getMenuGroups();
-  const token = await getTokenSessao();
-  const email = token ? emailDoToken(token) : undefined;
+  const email = (await buscarUsuarioDaSessao())?.email;
 
   return (
     <header className="flex h-14 shrink-0 items-center gap-2 border-b border-border px-2 sm:pr-3">

@@ -2,8 +2,8 @@ import "server-only";
 import { NextResponse, type NextRequest } from "next/server";
 import { privateRoutes } from "@/app/(private)/routes";
 import { publicRoutes } from "@/app/(public)/routes";
-import { listarPermissoes } from "@/mocks/auth";
-import { getTokenSessaoDaRequisicao } from "@/helpers/session-helper";
+import { listarPermissoes } from "@/services/acl-service";
+import { getTokenSessaoDaRequisicao } from "@/services/auth-service";
 
 /**
  * Proxy (antigo middleware): checagem otimista de rota e permissão.
@@ -50,7 +50,6 @@ export async function proxy(request: NextRequest) {
     return NextResponse.redirect(new URL(ROTA_LOGIN, request.url));
   }
 
-  // Mesma fonte de GET /api/acl, sem uma requisição HTTP para o próprio app.
   const { permissions } = await listarPermissoes(token);
   if (!permissions.includes(rota.permission)) {
     return NextResponse.redirect(new URL(ROTA_LOGIN, request.url));

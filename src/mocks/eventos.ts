@@ -3,7 +3,7 @@
  * As fotos são ilustrativas (créditos em ./images/CREDITOS.md).
  */
 
-import type { StaticImageData } from "next/image";
+import type { Evento } from "@/types/evento";
 import show01 from "./images/show-01.jpg";
 import show02 from "./images/show-02.jpg";
 import show03 from "./images/show-03.jpg";
@@ -16,24 +16,6 @@ import show09 from "./images/show-09.jpg";
 import show10 from "./images/show-10.jpg";
 import show11 from "./images/show-11.jpg";
 import show12 from "./images/show-12.jpg";
-
-export type Evento = {
-  id: string;
-  nome: string;
-  genero: string;
-  /** Data e hora de início, ISO 8601 sem fuso, no horário cadastrado no evento. */
-  inicio: string;
-  /** Casa de show ou estádio. */
-  local: string;
-  /** Cidade e UF, ex.: "São Paulo, SP". */
-  cidade: string;
-  /** Preço do ingresso único, em centavos. */
-  precoCentavos: number;
-  /** Destaques vão para o carrossel da home; o resto, para "Próximos eventos". */
-  destaque: boolean;
-  imagem: StaticImageData;
-  descricao: string;
-};
 
 type EventoMock = Omit<Evento, "descricao" | "destaque"> & {
   destaque?: boolean;
@@ -72,11 +54,11 @@ function completar(evento: EventoMock): Evento {
 }
 
 /** Todos os eventos, do mais próximo ao mais distante. */
-export async function listarEventos(): Promise<Evento[]> {
+export async function listarEventosMock(): Promise<Evento[]> {
   return EVENTOS.map(completar).sort((a, b) => a.inicio.localeCompare(b.inicio));
 }
 
-export async function buscarEvento(id: string): Promise<Evento | null> {
+export async function buscarEventoMock(id: string): Promise<Evento | null> {
   const evento = EVENTOS.find((e) => e.id === id);
   return evento ? completar(evento) : null;
 }

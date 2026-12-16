@@ -2,11 +2,10 @@ import { redirect } from "next/navigation";
 import { Header } from "@/components/private-layout/header";
 import { Sidebar } from "@/components/private-layout/sidebar";
 import { SidebarProvider } from "@/components/private-layout/sidebar-context";
-import { getTokenSessao } from "@/helpers/session-helper";
+import { estaLogado } from "@/services/auth-service";
 
 export default async function PrivateLayout({ children }: LayoutProps<"/">) {
-  const token = await getTokenSessao();
-  if (!token) {
+  if (!(await estaLogado())) {
     redirect("/login");
   }
 

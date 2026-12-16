@@ -1,15 +1,10 @@
-import { cadastroSchema } from "./cadastro-usuario-publico-schema";
-import { cadastrarUsuario } from "@/mocks/auth";
+import { cadastrar } from "@/services/usuarios-service";
 
 export async function POST(request: Request) {
-  const body = await request.json().catch(() => null);
-  const dados = cadastroSchema.safeParse(body);
-  if (!dados.success) {
+  const resultado = await cadastrar(await request.json().catch(() => null));
+  if (!resultado.ok) {
     return Response.json({ message: "Dados inválidos." }, { status: 400 });
   }
 
-  const { nome, email, senha } = dados.data;
-  const usuario = await cadastrarUsuario({ nome, email, senha });
-
-  return Response.json(usuario, { status: 201 });
+  return Response.json(resultado.usuario, { status: 201 });
 }

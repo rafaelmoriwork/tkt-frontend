@@ -2,8 +2,7 @@ import Link from "next/link";
 import { LayoutDashboard } from "lucide-react";
 import { Logo } from "@/components/logo/logo";
 import { getMenuGroups } from "@/components/private-layout/sidebar";
-import { buscarUsuarioDaSessao } from "@/mocks/auth";
-import { getTokenSessao } from "@/helpers/session-helper";
+import { buscarUsuarioDaSessao } from "@/services/auth-service";
 import { ContaMenu } from "./conta-menu";
 
 /**
@@ -12,8 +11,7 @@ import { ContaMenu } from "./conta-menu";
  * se tiver alguma permissão, o atalho para a área administrativa.
  */
 export async function Header() {
-  const token = await getTokenSessao();
-  const usuario = token ? await buscarUsuarioDaSessao(token) : null;
+  const usuario = await buscarUsuarioDaSessao();
   // Primeira página privada que o usuário pode abrir (a área privada não tem página inicial).
   const rotaAdmin = usuario
     ? (await getMenuGroups())[0]?.RouteItems[0]?.route

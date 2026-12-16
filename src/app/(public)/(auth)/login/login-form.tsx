@@ -8,7 +8,7 @@ import { FieldError, FieldGroup } from "@/components/ui/field";
 import { FormField } from "@/components/form-field/form-field";
 import { PasswordFieldInput } from "@/components/password-field-input/password-field-input";
 import { appFetch } from "@/clients/app-client";
-import { loginSchema, type LoginDto } from "@/app/api/auth/sessao/login-schema";
+import { loginSchema, type LoginDto } from "@/dtos/login-schema";
 
 export function LoginForm() {
   const router = useRouter();

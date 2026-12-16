@@ -1,4 +1,4 @@
-import { listarEventos } from "@/mocks/eventos";
+import { listarEventos } from "@/services/eventos-service";
 import { format } from "@/configs/date-fns";
 import { formatarPreco } from "@/helpers/currency-helper";
 import { EventosCarrossel } from "./eventos-carrossel";

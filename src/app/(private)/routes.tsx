@@ -1,21 +1,7 @@
 import "server-only";
 
-import type { ReactNode } from "react";
-import type { Route } from "next";
+import type { PrivateRouteMain } from "@/types/acl";
 import { CalendarDays, Ticket, User, UserPlus } from "lucide-react";
-
-export type PrivateRouteItem = {
-  title: string;
-  icon: ReactNode;
-  permission: string;
-  route: Route;
-};
-
-export type PrivateRouteMain = {
-  title: string;
-  icon: ReactNode;
-  RouteItems: PrivateRouteItem[];
-};
 
 export const privateRoutes: PrivateRouteMain[] = [
   {

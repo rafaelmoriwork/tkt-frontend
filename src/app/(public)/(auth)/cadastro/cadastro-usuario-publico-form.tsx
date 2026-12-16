@@ -11,7 +11,7 @@ import { appFetch } from "@/clients/app-client";
 import {
   cadastroSchema,
   type UsuarioCadastroPublicoDto,
-} from "@/app/api/auth/cadastro-usuario/cadastro-usuario-publico-schema";
+} from "@/dtos/cadastro-usuario-publico-schema";
 
 export function CadastroUsuarioPublicoForm() {
   const router = useRouter();
