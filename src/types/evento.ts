@@ -16,6 +16,8 @@ export type Evento = {
   destaque: boolean;
   imagem: StaticImageData;
   descricao: string;
+  /** Desativados não aparecem na store. */
+  ativo: boolean;
 };
 
 export type Slide = {

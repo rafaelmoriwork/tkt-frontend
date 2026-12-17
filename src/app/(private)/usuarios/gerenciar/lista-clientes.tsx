@@ -3,8 +3,10 @@
 import { useTransition } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
+import { DataTable, type Coluna } from "@/components/data-table/data-table";
+import type { Cliente } from "@/types/cliente";
 import { Paginacao } from "@/components/paginacao/paginacao";
-import { AlternarStatusButton } from "./alternar-status-button";
+import { AlternarStatusButton } from "@/components/alternar-status-button/alternar-status-button";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { FormField } from "@/components/form-field/form-field";
@@ -17,13 +19,67 @@ import type { FiltrosClientes, PaginaClientes } from "@/types/cliente";
 import { cn } from "cn";
 import { FormSelect } from "@/components/form-select/form-select";
 
-const th = "px-4 py-3.5 text-left text-xs font-semibold text-muted-foreground";
-const td = "border-t border-border px-4 py-3";
-
 const opcoesStatus = [
   { value: "todos", label: "Todos" },
   { value: "ativos", label: "Ativos" },
   { value: "inativos", label: "Inativos" },
+];
+
+const colunas: Coluna<Cliente>[] = [
+  {
+    titulo: "Nome",
+    className: "w-[28%]",
+    cellClassName: "font-semibold",
+    celula: (cliente) => cliente.nome,
+  },
+  {
+    titulo: "E-mail",
+    className: "w-[32%]",
+    cellClassName: "text-foreground/80",
+    celula: (cliente) => cliente.email,
+  },
+  {
+    titulo: "Status",
+    className: "w-[13%]",
+    celula: (cliente) => (
+      <span
+        className={cn(
+          "inline-block rounded-full px-2.5 py-1 text-xs font-semibold",
+          cliente.ativo
+            ? "bg-chart-1/10 text-chart-1"
+            : "bg-muted text-muted-foreground",
+        )}
+      >
+        {cliente.ativo ? "Ativo" : "Inativo"}
+      </span>
+    ),
+  },
+  {
+    titulo: "Ações",
+    className: "w-[27%] text-right",
+    celula: (cliente) => (
+      <div className="flex justify-end gap-2">
+        <Link
+          href={`/usuarios/gerenciar/${cliente.id}/editar`}
+          aria-label={`Editar ${cliente.nome}`}
+          className={cn(
+            buttonVariants({ variant: "outline" }),
+            "h-11 rounded-full px-4",
+          )}
+        >
+          Editar
+        </Link>
+        <AlternarStatusButton
+          nome={cliente.nome}
+          ativo={cliente.ativo}
+          endpoint={`/clientes/${cliente.id}/status`}
+          descricao="O cliente não vai conseguir entrar na conta. Os dados são mantidos e você pode reativar depois."
+          mensagemAtivado="Cliente reativado."
+          mensagemDesativado="Cliente desativado."
+        />
+      </div>
+    ),
+  },
 ];
 
 function href({ nome, email, status, pagina }: FiltrosClientes) {
@@ -117,69 +173,12 @@ export function ListaClientes({
         </div>
       </form>
 
-      <div className="overflow-x-auto rounded-3xl border border-border bg-card">
-        {clientes.length === 0 ? (
-          <p className="p-8 text-center text-sm text-muted-foreground">
-            Nenhum cliente encontrado.
-          </p>
-        ) : (
-          <table className="w-full min-w-190 border-separate border-spacing-0 text-sm">
-            <thead>
-              <tr>
-                <th scope="col" className={cn(th, "w-[28%]")}>
-                  Nome
-                </th>
-                <th scope="col" className={cn(th, "w-[32%]")}>
-                  E-mail
-                </th>
-                <th scope="col" className={cn(th, "w-[13%]")}>
-                  Status
-                </th>
-                <th scope="col" className={cn(th, "w-[27%] text-right")}>
-                  Ações
-                </th>
-              </tr>
-            </thead>
-            <tbody>
-              {clientes.map((cliente) => (
-                <tr key={cliente.id}>
-                  <td className={cn(td, "font-semibold")}>{cliente.nome}</td>
-                  <td className={cn(td, "text-foreground/80")}>
-                    {cliente.email}
-                  </td>
-                  <td className={td}>
-                    <span
-                      className={cn(
-                        "inline-block rounded-full px-2.5 py-1 text-xs font-semibold",
-                        cliente.ativo
-                          ? "bg-chart-1/10 text-chart-1"
-                          : "bg-muted text-muted-foreground",
-                      )}
-                    >
-                      {cliente.ativo ? "Ativo" : "Inativo"}
-                    </span>
-                  </td>
-                  <td className={td}>
-                    <div className="flex justify-end gap-2">
-                      <Link
-                        href={`/usuarios/gerenciar/${cliente.id}/editar`}
-                        aria-label={`Editar ${cliente.nome}`}
-                        className={cn(
-                          buttonVariants({ variant: "outline" }),
-                          "h-11 rounded-full px-4",
-                        )}
-                      >
-                        Editar
-                      </Link>
-                      <AlternarStatusButton cliente={cliente} />
-                    </div>
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        )}
-      </div>
+      <DataTable
+        itens={clientes}
+        colunas={colunas}
+        mensagemVazia="Nenhum cliente encontrado."
+        className="min-w-190"
+      />
 
       <Paginacao
         pagina={pagina}

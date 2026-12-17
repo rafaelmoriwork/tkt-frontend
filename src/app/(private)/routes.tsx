@@ -1,18 +1,31 @@
 import "server-only";
 
 import type { PrivateRouteMain } from "@/types/acl";
-import { CalendarDays, Ticket, User, UserCog, UserPlus } from "lucide-react";
+import {
+  Ticket,
+  TicketPlus,
+  Tickets,
+  User,
+  UserCog,
+  UserPlus,
+} from "lucide-react";
 
 export const privateRoutes: PrivateRouteMain[] = [
   {
-    title: "Eventos",
-    icon: <CalendarDays aria-hidden />,
+    title: "Ingressos",
+    icon: <Ticket aria-hidden />,
     RouteItems: [
       {
-        title: "Cadastrar evento",
-        icon: <Ticket aria-hidden />,
-        permission: "eventos.cadastrar",
-        route: "/eventos/cadastrar",
+        title: "Cadastrar ingresso",
+        icon: <TicketPlus aria-hidden />,
+        permission: "ingressos.cadastrar",
+        route: "/ingressos/cadastrar",
+      },
+      {
+        title: "Gerenciar ingressos",
+        icon: <Tickets aria-hidden />,
+        permission: "ingressos.gerenciar",
+        route: "/ingressos/gerenciar",
       },
     ],
   },

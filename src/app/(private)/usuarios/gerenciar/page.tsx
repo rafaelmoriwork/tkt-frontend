@@ -5,7 +5,7 @@ import { PageHeader } from "@/components/page-header/page-header";
 import { buttonVariants } from "@/components/ui/button";
 import { lerFiltros, listarClientes } from "@/services/clientes-service";
 import { cn } from "cn";
-import { Avisos } from "./avisos";
+import { Avisos } from "@/components/avisos/avisos";
 import { ListaClientes } from "./lista-clientes";
 
 export const metadata: Metadata = { title: "Gerenciar clientes" };

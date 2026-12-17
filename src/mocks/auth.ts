@@ -40,7 +40,8 @@ export async function loginMock(dto: LoginFormData): Promise<Sessao | null> {
 export async function listarPermissoesMock(token: string): Promise<Acl> {
   return {
     permissions: [
-      "eventos.cadastrar",
+      "ingressos.cadastrar",
+      "ingressos.gerenciar",
       "usuarios.cadastrar",
       "usuarios.gerenciar",
     ],

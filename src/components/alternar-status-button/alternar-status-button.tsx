@@ -5,25 +5,42 @@ import { useRouter } from "next/navigation";
 import { AlertDialog } from "@base-ui/react/alert-dialog";
 import { Button } from "@/components/ui/button";
 import { appFetch } from "@/clients/app-client";
-import type { StatusClienteFormData } from "@/schemas/cliente-schema";
-import type { Cliente } from "@/types/cliente";
-import { useAvisar } from "./avisos";
+import { useAvisar } from "@/components/avisos/avisos";
+
+type AlternarStatusButtonProps = {
+  /** Usado no título da confirmação e nos labels acessíveis. */
+  nome: string;
+  ativo: boolean;
+  /** Rota do BFF que recebe `PUT { ativo }`, ex.: `/clientes/1/status`. */
+  endpoint: `/${string}`;
+  /** Explica, no modal de confirmação, o efeito de desativar. */
+  descricao: string;
+  mensagemAtivado: string;
+  mensagemDesativado: string;
+};
 
 /** Desativar pede confirmação; reativar é direto. */
-export function AlternarStatusButton({ cliente }: { cliente: Cliente }) {
+export function AlternarStatusButton({
+  nome,
+  ativo,
+  endpoint,
+  descricao,
+  mensagemAtivado,
+  mensagemDesativado,
+}: AlternarStatusButtonProps) {
   const router = useRouter();
   const avisar = useAvisar();
   const [aberto, setAberto] = useState(false);
   const [enviando, setEnviando] = useState(false);
   const [erro, setErro] = useState("");
 
-  async function alterar(ativo: boolean) {
+  async function alterar(novoStatus: boolean) {
     setEnviando(true);
     setErro("");
     avisar("");
-    const response = await appFetch(`/clientes/${cliente.id}/status`, {
+    const response = await appFetch(endpoint, {
       method: "PUT",
-      body: { ativo } satisfies StatusClienteFormData,
+      body: { ativo: novoStatus },
     });
     setEnviando(false);
     if (!response.ok) {
@@ -31,17 +48,17 @@ export function AlternarStatusButton({ cliente }: { cliente: Cliente }) {
       return;
     }
     setAberto(false);
-    avisar(ativo ? "Cliente reativado." : "Cliente desativado.");
+    avisar(novoStatus ? mensagemAtivado : mensagemDesativado);
     router.refresh();
   }
 
-  if (!cliente.ativo) {
+  if (!ativo) {
     return (
       <div className="flex flex-col items-end gap-1">
         <Button
           variant="outline"
           className="h-11 min-w-27 rounded-full px-4"
-          aria-label={`Reativar ${cliente.nome}`}
+          aria-label={`Reativar ${nome}`}
           disabled={enviando}
           onClick={() => alterar(true)}
         >
@@ -69,7 +86,7 @@ export function AlternarStatusButton({ cliente }: { cliente: Cliente }) {
           <Button
             variant="outline"
             className="h-11 min-w-27 rounded-full border-destructive/40 px-4 text-destructive hover:text-destructive dark:border-destructive/40 dark:bg-transparent dark:hover:bg-destructive/10"
-            aria-label={`Desativar ${cliente.nome}`}
+            aria-label={`Desativar ${nome}`}
           />
         }
       >
@@ -79,11 +96,10 @@ export function AlternarStatusButton({ cliente }: { cliente: Cliente }) {
         <AlertDialog.Backdrop className="fixed inset-0 z-40 bg-black/65" />
         <AlertDialog.Popup className="fixed top-1/2 left-1/2 z-50 flex w-[calc(100%-2rem)] max-w-md -translate-x-1/2 -translate-y-1/2 flex-col gap-4 rounded-3xl border border-border bg-card p-6 outline-none">
           <AlertDialog.Title className="text-lg font-semibold">
-            Desativar {cliente.nome}?
+            Desativar {nome}?
           </AlertDialog.Title>
           <AlertDialog.Description className="text-sm text-foreground/80">
-            O cliente não vai conseguir entrar na conta. Os dados são mantidos e
-            você pode reativar depois.
+            {descricao}
           </AlertDialog.Description>
           {erro && (
             <p role="alert" className="text-sm text-destructive">
