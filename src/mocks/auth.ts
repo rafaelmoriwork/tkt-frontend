@@ -8,6 +8,7 @@ import type { Acl } from "@/types/acl";
 import type { Sessao } from "@/types/auth";
 import type { Usuario } from "@/types/usuario";
 import type { LoginFormData } from "@/schemas/login-schema";
+import { clienteDesativadoMock } from "@/mocks/clientes";
 
 function delay(ms = 4000) {
   return new Promise((resolve) => setTimeout(resolve, ms));
@@ -17,9 +18,13 @@ function base64url(valor: object) {
   return Buffer.from(JSON.stringify(valor)).toString("base64url");
 }
 
-/** Mock: aceita qualquer credencial e devolve um JWT sem assinatura válida. */
+/** Mock: aceita qualquer credencial, menos a de cliente desativado, e devolve um JWT sem assinatura válida. */
 export async function loginMock(dto: LoginFormData): Promise<Sessao | null> {
   await delay();
+
+  if (clienteDesativadoMock(dto.email)) {
+    return null;
+  }
 
   const expiresIn = 60 * 60;
   const header = base64url({ alg: "HS256", typ: "JWT" });
@@ -33,7 +38,13 @@ export async function loginMock(dto: LoginFormData): Promise<Sessao | null> {
 
 /** Mock: permissões do usuário dono do token. Sem delay: o proxy espera por isto. */
 export async function listarPermissoesMock(token: string): Promise<Acl> {
-  return { permissions: ["eventos.cadastrar", "usuarios.cadastrar"] };
+  return {
+    permissions: [
+      "eventos.cadastrar",
+      "usuarios.cadastrar",
+      "usuarios.gerenciar",
+    ],
+  };
 }
 
 /**

@@ -30,8 +30,8 @@ async function criarSessao(token: string, expiresIn: number) {
 }
 
 /** Valida as credenciais e, se conferirem, cria a sessão. */
-export async function login(entrada: unknown): Promise<ResultadoLogin> {
-  const dados = loginSchema.safeParse(entrada);
+export async function login(payload: unknown): Promise<ResultadoLogin> {
+  const dados = loginSchema.safeParse(payload);
   if (!dados.success) {
     return { ok: false, erro: "dados-invalidos" };
   }
