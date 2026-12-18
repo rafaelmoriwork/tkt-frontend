@@ -1,0 +1,24 @@
+# Configurações (porta exposta) ficam no arquivo .env.
+services:
+  # Produção: docker compose up --build
+  frontend:
+    build:
+      context: .
+      target: runner
+    image: tkt-frontend
+    ports:
+      - "${FRONTEND_PORT:-3000}:3000"
+    restart: unless-stopped
+
+  # Desenvolvimento com hot reload: docker compose --profile dev up --build frontend-dev
+  frontend-dev:
+    profiles: ["dev"]
+    build:
+      context: .
+      target: dev
+    ports:
+      - "${FRONTEND_PORT:-3000}:3000"
+    volumes:
+      - .:/app
+      - /app/node_modules
+      - /app/.next
